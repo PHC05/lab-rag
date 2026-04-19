@@ -36,7 +36,7 @@ jobs:
           if [ -f backend/requirements.txt ]; then
             python -m pip install --upgrade pip
             pip install -r backend/requirements.txt
-            pytest -q backend || true
+            pytest -q backend
           else
             echo "No backend test setup yet."
           fi
@@ -46,7 +46,7 @@ jobs:
           set -e
           if [ -f frontend/package.json ]; then
             npm ci
-            npm test -- --runInBand || true
+            npm test -- --runInBand
           else
             echo "No frontend test setup yet."
           fi
@@ -68,4 +68,3 @@ jobs:
             exit 1
           fi
           echo "No obvious secret pattern detected."
-
