@@ -106,10 +106,11 @@ function Ensure-LocalGitAndPush {
     }
 
     Write-Step "Ensuring local git state and pushing branches"
+    $safeRepoPath = (Get-Location).Path.Replace("\", "/")
 
     $insideRepo = $false
     try {
-        $check = git -c safe.directory='D:/实验室RAG' rev-parse --is-inside-work-tree 2>$null
+        $check = git -c "safe.directory=$safeRepoPath" rev-parse --is-inside-work-tree 2>$null
         if ($check -eq "true") { $insideRepo = $true }
     } catch {
         $insideRepo = $false
@@ -121,47 +122,47 @@ function Ensure-LocalGitAndPush {
 
     $headExists = $true
     try {
-        git -c safe.directory='D:/实验室RAG' rev-parse --verify HEAD | Out-Null
+        git -c "safe.directory=$safeRepoPath" rev-parse --verify HEAD | Out-Null
     } catch {
         $headExists = $false
     }
 
     if (-not $headExists) {
-        git -c safe.directory='D:/实验室RAG' add .
-        git -c safe.directory='D:/实验室RAG' commit -m "chore: bootstrap repository skeleton"
+        git -c "safe.directory=$safeRepoPath" add .
+        git -c "safe.directory=$safeRepoPath" commit -m "chore: bootstrap repository skeleton"
     }
 
     $originUrl = "https://github.com/$Owner/$Repo.git"
     $hasOrigin = $true
     try {
-        git -c safe.directory='D:/实验室RAG' remote get-url origin | Out-Null
+        git -c "safe.directory=$safeRepoPath" remote get-url origin | Out-Null
     } catch {
         $hasOrigin = $false
     }
 
     if (-not $hasOrigin) {
-        git -c safe.directory='D:/实验室RAG' remote add origin $originUrl
+        git -c "safe.directory=$safeRepoPath" remote add origin $originUrl
     } else {
-        git -c safe.directory='D:/实验室RAG' remote set-url origin $originUrl
+        git -c "safe.directory=$safeRepoPath" remote set-url origin $originUrl
     }
 
-    git -c safe.directory='D:/实验室RAG' branch -M main
-    git -c safe.directory='D:/实验室RAG' push -u origin main
+    git -c "safe.directory=$safeRepoPath" branch -M main
+    git -c "safe.directory=$safeRepoPath" push -u origin main
 
     $devExists = $true
     try {
-        git -c safe.directory='D:/实验室RAG' show-ref --verify refs/heads/dev | Out-Null
+        git -c "safe.directory=$safeRepoPath" show-ref --verify refs/heads/dev | Out-Null
     } catch {
         $devExists = $false
     }
 
     if (-not $devExists) {
-        git -c safe.directory='D:/实验室RAG' checkout -b dev
+        git -c "safe.directory=$safeRepoPath" checkout -b dev
     } else {
-        git -c safe.directory='D:/实验室RAG' checkout dev
+        git -c "safe.directory=$safeRepoPath" checkout dev
     }
-    git -c safe.directory='D:/实验室RAG' push -u origin dev
-    git -c safe.directory='D:/实验室RAG' checkout main
+    git -c "safe.directory=$safeRepoPath" push -u origin dev
+    git -c "safe.directory=$safeRepoPath" checkout main
 }
 
 function Ensure-Labels {
