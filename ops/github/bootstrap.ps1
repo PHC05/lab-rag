@@ -1,4 +1,4 @@
-param(
+﻿param(
     [Parameter(Mandatory = $true)]
     [string]$GitHubToken,
 
@@ -29,10 +29,10 @@ function Invoke-GitHubRest {
     )
 
     $headers = @{
-        Authorization = "Bearer $GitHubToken"
-        Accept        = "application/vnd.github+json"
+        Authorization         = "Bearer $GitHubToken"
+        Accept                = "application/vnd.github+json"
         "X-GitHub-Api-Version" = "2022-11-28"
-        "User-Agent"  = "lab-local-rag-bootstrap"
+        "User-Agent"         = "lab-local-rag-bootstrap"
     }
 
     $uri = "https://api.github.com$Path"
@@ -84,12 +84,12 @@ function Ensure-Repo {
 
     Write-Step "Creating private repository $Owner/$Repo"
     $body = @{
-        name        = $Repo
-        private     = $true
-        has_issues  = $true
+        name         = $Repo
+        private      = $true
+        has_issues   = $true
         has_projects = $true
-        auto_init   = $false
-        description = "Offline RAG portal for lab knowledge."
+        auto_init    = $false
+        description  = "Offline RAG portal for lab knowledge."
     }
 
     if ($IsOrgOwner) {
@@ -106,9 +106,10 @@ function Ensure-LocalGitAndPush {
     }
 
     Write-Step "Ensuring local git state and pushing branches"
+
     $insideRepo = $false
     try {
-        $check = git rev-parse --is-inside-work-tree 2>$null
+        $check = git -c safe.directory='D:/实验室RAG' rev-parse --is-inside-work-tree 2>$null
         if ($check -eq "true") { $insideRepo = $true }
     } catch {
         $insideRepo = $false
@@ -120,47 +121,47 @@ function Ensure-LocalGitAndPush {
 
     $headExists = $true
     try {
-        git rev-parse --verify HEAD | Out-Null
+        git -c safe.directory='D:/实验室RAG' rev-parse --verify HEAD | Out-Null
     } catch {
         $headExists = $false
     }
 
     if (-not $headExists) {
-        git add .
-        git commit -m "chore: bootstrap repository skeleton"
+        git -c safe.directory='D:/实验室RAG' add .
+        git -c safe.directory='D:/实验室RAG' commit -m "chore: bootstrap repository skeleton"
     }
 
     $originUrl = "https://github.com/$Owner/$Repo.git"
     $hasOrigin = $true
     try {
-        git remote get-url origin | Out-Null
+        git -c safe.directory='D:/实验室RAG' remote get-url origin | Out-Null
     } catch {
         $hasOrigin = $false
     }
 
     if (-not $hasOrigin) {
-        git remote add origin $originUrl
+        git -c safe.directory='D:/实验室RAG' remote add origin $originUrl
     } else {
-        git remote set-url origin $originUrl
+        git -c safe.directory='D:/实验室RAG' remote set-url origin $originUrl
     }
 
-    git branch -M main
-    git push -u origin main
+    git -c safe.directory='D:/实验室RAG' branch -M main
+    git -c safe.directory='D:/实验室RAG' push -u origin main
 
     $devExists = $true
     try {
-        git show-ref --verify refs/heads/dev | Out-Null
+        git -c safe.directory='D:/实验室RAG' show-ref --verify refs/heads/dev | Out-Null
     } catch {
         $devExists = $false
     }
 
     if (-not $devExists) {
-        git checkout -b dev
+        git -c safe.directory='D:/实验室RAG' checkout -b dev
     } else {
-        git checkout dev
+        git -c safe.directory='D:/实验室RAG' checkout dev
     }
-    git push -u origin dev
-    git checkout main
+    git -c safe.directory='D:/实验室RAG' push -u origin dev
+    git -c safe.directory='D:/实验室RAG' checkout main
 }
 
 function Ensure-Labels {
@@ -184,9 +185,9 @@ function Ensure-Labels {
 function Ensure-Milestones {
     Write-Step "Creating milestones"
     $ms = @(
-        "M1 基础可用",
-        "M2 质量与权限",
-        "M3 上线与复盘"
+        "M1 Basic Usability",
+        "M2 Quality and Permissions",
+        "M3 Rollout and Review"
     )
 
     $existing = Invoke-GitHubRest -Method GET -Path "/repos/$Owner/$Repo/milestones?state=all&per_page=100"
@@ -251,14 +252,14 @@ function Ensure-BranchProtection {
             dismiss_stale_reviews           = $true
             require_code_owner_reviews      = $false
         }
-        restrictions = $null
-        required_linear_history = $false
-        allow_force_pushes = $false
-        allow_deletions = $false
-        block_creations = $false
+        restrictions                     = $null
+        required_linear_history          = $false
+        allow_force_pushes               = $false
+        allow_deletions                  = $false
+        block_creations                  = $false
         required_conversation_resolution = $true
-        lock_branch = $false
-        allow_fork_syncing = $true
+        lock_branch                      = $false
+        allow_fork_syncing               = $true
     }
 
     foreach ($branch in @("main", "dev")) {
@@ -339,4 +340,3 @@ Seed-Issues
 Ensure-BranchProtection
 Ensure-ProjectV2
 Write-Step "Bootstrap completed"
-

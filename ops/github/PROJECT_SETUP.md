@@ -35,9 +35,9 @@ powershell -ExecutionPolicy Bypass -File .\ops\github\bootstrap.ps1 `
 - Private repository (`lab-local-rag`)
 - Labels: `feature`, `bug`, `task`, `question`
 - Milestones:
-  - `M1 基础可用`
-  - `M2 质量与权限`
-  - `M3 上线与复盘`
+  - `M1 Basic Usability`
+  - `M2 Quality and Permissions`
+  - `M3 Rollout and Review`
 - 12 week-1 seed issues from `seed-issues.json`
 - Branch protection for `main` and `dev`
 - Optional GitHub Project V2 (`MVP-Week1`)
@@ -48,4 +48,3 @@ powershell -ExecutionPolicy Bypass -File .\ops\github\bootstrap.ps1 `
 2. Confirm PR requires at least 1 reviewer and CI checks.
 3. Confirm issue templates appear in "New issue".
 4. Replace placeholder entries in `CODEOWNERS`.
-
