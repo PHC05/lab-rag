@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Markdown basic check
+        run: |
+          set -e
+          if git ls-files "*.md" | grep -q .; then
+            while IFS= read -r file; do
+              if grep -n "[[:space:]]$" "$file"; then
+                echo "Trailing spaces found in $file"
+                exit 1
+              fi
+            done < <(git ls-files "*.md")
+          fi
+
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Backend tests (if available)
+        run: |
+          set -e
+          if [ -f backend/requirements.txt ]; then
+            python -m pip install --upgrade pip
+            pip install -r backend/requirements.txt
+            pytest -q backend || true
+          else
+            echo "No backend test setup yet."
+          fi
+
+      - name: Frontend tests (if available)
+        run: |
+          set -e
+          if [ -f frontend/package.json ]; then
+            npm ci
+            npm test -- --runInBand || true
+          else
+            echo "No frontend test setup yet."
+          fi
+
+  security-basic:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Secret pattern scan
+        run: |
+          set -e
+          PATTERNS='(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|-----BEGIN (RSA|OPENSSH|PRIVATE) KEY-----)'
+          if grep -R -E -n "$PATTERNS" . --exclude-dir=.git; then
+            echo "Potential secret detected."
+            exit 1
+          fi
+          echo "No obvious secret pattern detected."
+

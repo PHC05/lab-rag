@@ -1,0 +1,10 @@
+# Replace team handles with your real GitHub users or teams.
+
+/backend/ @lab-backend-owner
+/frontend/ @lab-frontend-owner
+/infra/ @lab-infra-owner
+/evaluation/ @lab-backend-owner
+/ops/ @lab-infra-owner
+/docs/ @lab-pm-owner
+/.github/ @lab-infra-owner
+

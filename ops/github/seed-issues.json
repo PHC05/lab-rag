@@ -1,0 +1,75 @@
+[
+  {
+    "title": "[M1] Integrate lab auth and role mapping",
+    "body": "Implement login integration with existing lab account system and map users to group and role.\n\nAcceptance Criteria:\n1. Login token is validated by backend.\n2. User profile includes group_id and role.\n3. Unauthorized access is blocked.",
+    "labels": ["feature"],
+    "milestone": "M1 基础可用"
+  },
+  {
+    "title": "[M1] Build group-scoped document upload API",
+    "body": "Create upload endpoint for PDF/Word/Markdown and persist metadata.\n\nAcceptance Criteria:\n1. Upload supports allowed file types.\n2. File size limit is enforced.\n3. Document status is trackable.",
+    "labels": ["feature"],
+    "milestone": "M1 基础可用"
+  },
+  {
+    "title": "[M1] Implement async ingestion pipeline",
+    "body": "Add parser/chunker/embedding worker pipeline and task status query.\n\nAcceptance Criteria:\n1. Async tasks can be tracked.\n2. Failures include reason and retry option.\n3. Indexed chunks preserve source metadata.",
+    "labels": ["task"],
+    "milestone": "M1 基础可用"
+  },
+  {
+    "title": "[M1] Implement hybrid retrieval + rerank",
+    "body": "Build retrieval pipeline using vector + keyword hybrid recall and reranking.\n\nAcceptance Criteria:\n1. Query path returns top-k ranked chunks.\n2. Retrieval enforces group_id filter.\n3. Logs include retrieval diagnostics.",
+    "labels": ["feature"],
+    "milestone": "M1 基础可用"
+  },
+  {
+    "title": "[M1] Implement answer API with citations",
+    "body": "Implement generated answer output: conclusion + evidence + action suggestion.\n\nAcceptance Criteria:\n1. Answer is generated from retrieved evidence.\n2. Citation list includes doc and location.\n3. API returns confidence score.",
+    "labels": ["feature"],
+    "milestone": "M1 基础可用"
+  },
+  {
+    "title": "[M2] Enforce refusal policy for weak evidence",
+    "body": "Introduce confidence threshold and refusal behavior.\n\nAcceptance Criteria:\n1. Low relevance queries trigger refusal.\n2. Refusal message is user-friendly.\n3. Event is tagged in analytics.",
+    "labels": ["task"],
+    "milestone": "M2 质量与权限"
+  },
+  {
+    "title": "[M2] Add anti-verbatim guardrail",
+    "body": "Prevent large verbatim source copying in final answer.\n\nAcceptance Criteria:\n1. Overlap detector flags high-copy outputs.\n2. Flagged outputs trigger rewrite path.\n3. Guardrail metrics are recorded.",
+    "labels": ["task"],
+    "milestone": "M2 质量与权限"
+  },
+  {
+    "title": "[M2] Build group admin document console",
+    "body": "Provide group-level admin UI for document list/reindex/delete.\n\nAcceptance Criteria:\n1. Group admin sees only own group docs.\n2. Reindex and delete actions are audited.\n3. Error states are visible and actionable.",
+    "labels": ["feature"],
+    "milestone": "M2 质量与权限"
+  },
+  {
+    "title": "[M2] Add audit logging for upload/query/delete",
+    "body": "Log key actions with actor, group, target, and timestamp.\n\nAcceptance Criteria:\n1. Upload/query/delete all generate logs.\n2. Logs are queryable by admin.\n3. Sensitive fields are masked.",
+    "labels": ["task"],
+    "milestone": "M2 质量与权限"
+  },
+  {
+    "title": "[M3] Build metrics dashboard MVP",
+    "body": "Create dashboard with WAU, completion rate, no-answer rate, top queries.\n\nAcceptance Criteria:\n1. Metrics refresh daily.\n2. Group-level filters are supported.\n3. Dashboard is accessible to admins only.",
+    "labels": ["feature"],
+    "milestone": "M3 上线与复盘"
+  },
+  {
+    "title": "[M3] Create 50-question evaluation set",
+    "body": "Curate representative lab QA set from manuals, papers, and guidance docs.\n\nAcceptance Criteria:\n1. At least 50 QA pairs are included.\n2. Questions cover 3+ document categories.\n3. Gold references are documented.",
+    "labels": ["task"],
+    "milestone": "M3 上线与复盘"
+  },
+  {
+    "title": "[M3] Pilot launch and tuning loop",
+    "body": "Run pilot for 10-20 users and tune retrieval/prompt based on failures.\n\nAcceptance Criteria:\n1. Pilot feedback is collected.\n2. Top failure categories are identified.\n3. Tuning changes are tracked in changelog.",
+    "labels": ["task"],
+    "milestone": "M3 上线与复盘"
+  }
+]
+

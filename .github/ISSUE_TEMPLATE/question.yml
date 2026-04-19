@@ -1,0 +1,30 @@
+name: Design question
+description: Architecture or product discussion.
+title: "[QUESTION] "
+labels: ["question"]
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: Background
+      description: What decision needs to be made?
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: Candidate options and tradeoffs.
+      placeholder: |
+        Option A:
+        Option B:
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Recommendation
+      description: Suggested option with rationale.
+    validations:
+      required: true
+

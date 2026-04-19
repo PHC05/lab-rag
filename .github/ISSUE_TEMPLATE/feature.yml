@@ -1,0 +1,48 @@
+name: Feature request
+description: New capability for product or engineering.
+title: "[FEATURE] "
+labels: ["feature"]
+body:
+  - type: textarea
+    id: user_value
+    attributes:
+      label: User value
+      description: What user pain does this solve?
+      placeholder: As a lab member, I want...
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: In scope and out of scope.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Observable criteria for done.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Related issues, systems, or blockers.
+    validations:
+      required: false
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - P0
+        - P1
+        - P2
+    validations:
+      required: true
+

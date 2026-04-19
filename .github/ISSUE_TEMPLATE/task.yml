@@ -1,0 +1,43 @@
+name: Task
+description: Engineering execution task.
+title: "[TASK] "
+labels: ["task"]
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: Input
+      description: Context, links, or upstream requirements.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Expected deliverables.
+    validations:
+      required: true
+  - type: textarea
+    id: dod
+    attributes:
+      label: Definition of done
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Owner
+      placeholder: @username
+    validations:
+      required: true
+  - type: input
+    id: estimate
+    attributes:
+      label: Estimate
+      placeholder: 0.5d / 1d / 2d
+    validations:
+      required: true
+
