@@ -29,10 +29,10 @@ function Invoke-GitHubRest {
     )
 
     $headers = @{
-        Authorization         = "Bearer $GitHubToken"
-        Accept                = "application/vnd.github+json"
+        Authorization          = "Bearer $GitHubToken"
+        Accept                 = "application/vnd.github+json"
         "X-GitHub-Api-Version" = "2022-11-28"
-        "User-Agent"         = "lab-local-rag-bootstrap"
+        "User-Agent"          = "lab-local-rag-bootstrap"
     }
 
     $uri = "https://api.github.com$Path"
@@ -69,7 +69,7 @@ function Invoke-GitHubGraphQL {
 }
 
 function Ensure-Repo {
-    Write-Step "Checking repository $Owner/$Repo"
+    Write-Step "检查仓库 $Owner/$Repo"
     $exists = $true
     try {
         [void](Invoke-GitHubRest -Method GET -Path "/repos/$Owner/$Repo")
@@ -78,18 +78,18 @@ function Ensure-Repo {
     }
 
     if ($exists) {
-        Write-Host "Repository already exists."
+        Write-Host "仓库已存在。"
         return
     }
 
-    Write-Step "Creating private repository $Owner/$Repo"
+    Write-Step "创建私有仓库 $Owner/$Repo"
     $body = @{
         name         = $Repo
         private      = $true
         has_issues   = $true
         has_projects = $true
         auto_init    = $false
-        description  = "Offline RAG portal for lab knowledge."
+        description  = "实验室离线 RAG 门户项目。"
     }
 
     if ($IsOrgOwner) {
@@ -101,11 +101,11 @@ function Ensure-Repo {
 
 function Ensure-LocalGitAndPush {
     if ($SkipGitPush) {
-        Write-Host "SkipGitPush enabled, skipping local git push."
+        Write-Host "已启用 SkipGitPush，跳过本地 git push。"
         return
     }
 
-    Write-Step "Ensuring local git state and pushing branches"
+    Write-Step "检查本地 Git 状态并推送分支"
     $safeRepoPath = (Get-Location).Path.Replace("\", "/")
 
     $insideRepo = $false
@@ -166,29 +166,29 @@ function Ensure-LocalGitAndPush {
 }
 
 function Ensure-Labels {
-    Write-Step "Creating labels"
+    Write-Step "创建标签（labels）"
     $labels = @(
-        @{ name = "feature"; color = "0E8A16"; description = "New feature or capability" },
-        @{ name = "bug"; color = "D73A4A"; description = "Defect or regression" },
-        @{ name = "task"; color = "1D76DB"; description = "Execution task" },
-        @{ name = "question"; color = "5319E7"; description = "Design or product question" }
+        @{ name = "功能需求"; color = "0E8A16"; description = "新功能或能力建设" },
+        @{ name = "缺陷"; color = "D73A4A"; description = "缺陷或回归问题" },
+        @{ name = "任务"; color = "1D76DB"; description = "执行任务" },
+        @{ name = "方案讨论"; color = "5319E7"; description = "方案或产品讨论" }
     )
 
     foreach ($label in $labels) {
         try {
             [void](Invoke-GitHubRest -Method POST -Path "/repos/$Owner/$Repo/labels" -Body $label)
         } catch {
-            Write-Host "Label $($label.name) already exists or cannot be created."
+            Write-Host "标签 $($label.name) 已存在或创建失败。"
         }
     }
 }
 
 function Ensure-Milestones {
-    Write-Step "Creating milestones"
+    Write-Step "创建里程碑（milestones）"
     $ms = @(
-        "M1 Basic Usability",
-        "M2 Quality and Permissions",
-        "M3 Rollout and Review"
+        "M1 基础可用",
+        "M2 质量与权限",
+        "M3 上线与复盘"
     )
 
     $existing = Invoke-GitHubRest -Method GET -Path "/repos/$Owner/$Repo/milestones?state=all&per_page=100"
@@ -210,10 +210,10 @@ function Get-MilestoneNumberMap {
 }
 
 function Seed-Issues {
-    Write-Step "Seeding week-1 issues"
+    Write-Step "初始化首周 Issue"
     $seedPath = Join-Path $PSScriptRoot "seed-issues.json"
     if (-not (Test-Path $seedPath)) {
-        throw "seed-issues.json not found at $seedPath"
+        throw "seed-issues.json 未找到：$seedPath"
     }
 
     $issues = Get-Content -Raw $seedPath | ConvertFrom-Json
@@ -241,7 +241,7 @@ function Seed-Issues {
 }
 
 function Ensure-BranchProtection {
-    Write-Step "Applying branch protections for main/dev"
+    Write-Step "应用 main/dev 分支保护规则"
     $protectionBody = @{
         required_status_checks = @{
             strict   = $true
@@ -267,7 +267,7 @@ function Ensure-BranchProtection {
         try {
             [void](Invoke-GitHubRest -Method PUT -Path "/repos/$Owner/$Repo/branches/$branch/protection" -Body $protectionBody)
         } catch {
-            Write-Host "Branch protection for $branch failed. Ensure branch exists and token has admin rights."
+            Write-Host "分支 $branch 保护设置失败，请确认分支存在且 token 具备管理员权限。"
         }
     }
 }
@@ -277,7 +277,7 @@ function Ensure-ProjectV2 {
         return
     }
 
-    Write-Step "Creating GitHub Project V2: MVP-Week1"
+    Write-Step "创建 GitHub Project V2：MVP-Week1"
     $ownerQuery = @"
 query(\$login:String!) {
   user(login:\$login) { id login }
@@ -288,7 +288,7 @@ query(\$login:String!) {
     $ownerId = $null
     if ($ownerData.user) { $ownerId = $ownerData.user.id }
     if ($ownerData.organization) { $ownerId = $ownerData.organization.id }
-    if (-not $ownerId) { throw "Cannot resolve owner ID for $Owner" }
+    if (-not $ownerId) { throw "无法解析 owner ID：$Owner" }
 
     $createProjectMutation = @"
 mutation(\$ownerId:ID!, \$title:String!) {
@@ -299,20 +299,20 @@ mutation(\$ownerId:ID!, \$title:String!) {
 "@
     $projectData = Invoke-GitHubGraphQL -Query $createProjectMutation -Variables @{ ownerId = $ownerId; title = "MVP-Week1" }
     $project = $projectData.createProjectV2.projectV2
-    Write-Host "Project created: $($project.url)"
+    Write-Host "项目已创建：$($project.url)"
 
     $createFieldMutation = @"
 mutation(\$projectId:ID!) {
   createProjectV2Field(input:{
     projectId:\$projectId,
     dataType:SINGLE_SELECT,
-    name:"Board Column",
+    name:"看板列",
     singleSelectOptions:[
-      {name:"Backlog", color:GRAY},
-      {name:"This Week", color:BLUE},
-      {name:"In Progress", color:YELLOW},
-      {name:"Review", color:PURPLE},
-      {name:"Done", color:GREEN}
+      {name:"待办", color:GRAY},
+      {name:"本周", color:BLUE},
+      {name:"进行中", color:YELLOW},
+      {name:"评审中", color:PURPLE},
+      {name:"已完成", color:GREEN}
     ]
   }) {
     projectV2Field {
@@ -328,11 +328,11 @@ mutation(\$projectId:ID!) {
     try {
         [void](Invoke-GitHubGraphQL -Query $createFieldMutation -Variables @{ projectId = $project.id })
     } catch {
-        Write-Host "Could not create custom board column field. You can add it manually in project settings."
+        Write-Host "自定义看板列创建失败，可在项目设置中手动添加。"
     }
 }
 
-Write-Step "Bootstrap started"
+Write-Step "开始执行仓库初始化"
 Ensure-Repo
 Ensure-LocalGitAndPush
 Ensure-Labels
@@ -340,4 +340,4 @@ Ensure-Milestones
 Seed-Issues
 Ensure-BranchProtection
 Ensure-ProjectV2
-Write-Step "Bootstrap completed"
+Write-Step "仓库初始化执行完成"

@@ -1,36 +1,35 @@
-# Contributing Guide
+﻿# 贡献指南
 
-## Branch Strategy
+## 分支策略
 
-- `main`: protected, production-ready only.
-- `dev`: protected integration branch for the current milestone.
-- `feature/*`: short-lived feature branches.
+- `main`：受保护，仅保留可发布代码。
+- `dev`：受保护，用于当前里程碑集成。
+- `feature/*`：短生命周期功能分支。
 
-## Pull Request Rules
+## Pull Request 规则
 
-- PR target is `dev` by default.
-- At least 1 reviewer approval is required.
-- Linked issue is required in PR description.
-- CI checks must pass before merge.
+- 默认将 PR 合并到 `dev`。
+- 至少需要 1 位评审通过。
+- PR 描述必须关联 Issue。
+- 合并前 CI 必须全部通过。
 
-## Commit Convention
+## Commit 约定
 
-Use prefix + short description:
+使用“前缀 + 简短描述”的格式：
 
-- `feat:` new feature
-- `fix:` bug fix
-- `docs:` documentation
-- `chore:` maintenance
+- `feat:` 新功能
+- `fix:` 缺陷修复
+- `docs:` 文档更新
+- `chore:` 维护类改动
 
-Examples:
+示例：
 
 - `feat: add group-scoped upload endpoint`
 - `fix: enforce citation fallback on low confidence`
 
-## Definition of Done
+## 完成定义（Definition of Done）
 
-- Acceptance criteria from issue are implemented.
-- Tests or verification steps are added.
-- Docs are updated if behavior changes.
-- No secrets or credentials in commits.
-
+- 已实现 Issue 中约定的验收标准。
+- 已补充测试或验证步骤。
+- 行为变更已同步更新文档。
+- 提交中不包含密钥或凭据。

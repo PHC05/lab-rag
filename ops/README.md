@@ -1,7 +1,6 @@
-# Operations
+﻿# 运维（Operations）
 
-Operational docs and automation scripts.
+该目录用于存放运维文档与自动化脚本。
 
-- `github/`: repository bootstrap automation
-- monitoring and incident playbooks can be added here
-
+- `github/`：仓库初始化自动化
+- 可在此补充监控与故障响应（incident）手册

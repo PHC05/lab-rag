@@ -1,29 +1,28 @@
-# Deployment Notes
+﻿# 部署说明（Deployment Notes）
 
-## Network
+## 网络
 
-- All services are deployed in lab servers behind VPN.
-- Users must connect VPN before accessing the Web portal.
+- 所有服务部署在实验室 VPN 后的内网服务器。
+- 用户需先连接 VPN，再访问 Web 门户。
 
-## Service Layout
+## 服务布局
 
-- `frontend`: internal web entry
-- `backend`: API + orchestration
-- `worker`: ingestion and indexing
-- `qdrant`: vector storage
-- `postgres`: metadata and audit logs
-- `redis`: queue broker
+- `frontend`：内网访问入口
+- `backend`：API 与业务编排
+- `worker`：文档入库与索引任务
+- `qdrant`：向量存储
+- `postgres`：元数据与审计日志
+- `redis`：队列中间件
 
-## Security Baseline
+## 安全基线
 
-- Reuse existing lab account system.
-- Enforce group-level authorization in API and retrieval.
-- Keep audit logs for uploads, deletions, and Q&A requests.
+- 复用实验室现有账号体系。
+- 在 API 与检索层同时执行课题组权限控制。
+- 保留上传、删除与问答请求的审计日志。
 
-## Rollout
+## 上线节奏（Rollout）
 
-1. Pilot group (10-20 users)
-2. Collect low-confidence and no-answer queries
-3. Tune chunking/retrieval/prompt
-4. Expand to all groups
-
+1. 试点课题组（10-20 人）
+2. 收集低置信度与无答案问题
+3. 调优切分（chunking）/检索（retrieval）/提示词（prompt）
+4. 扩展到全部课题组

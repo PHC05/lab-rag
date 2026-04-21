@@ -1,20 +1,19 @@
-# One-Week Execution Plan
+﻿# 一周执行计划
 
-## M1: Basic usability (Day 1-3)
+## M1：基础可用（Day 1-3）
 
-- Login integration
-- Upload endpoint + parser pipeline
-- Basic retrieval + generated answer + citation output
+- 登录接入
+- 上传接口 + 解析流水线
+- 基础检索 + 生成回答 + 引用输出
 
-## M2: Quality and permissions (Day 4-5)
+## M2：质量与权限（Day 4-5）
 
-- Group isolation checks
-- Refusal logic for weak evidence
-- Admin document management (reindex/delete)
+- 课题组隔离校验
+- 弱证据拒答逻辑
+- 管理员文档管理（reindex/delete）
 
-## M3: Rollout and tuning (Day 6-7)
+## M3：上线与调优（Day 6-7）
 
-- Pilot onboarding
-- Metrics collection dashboard
-- Prompt/retrieval tuning based on real questions
-
+- 试点用户接入
+- 指标看板采集
+- 基于真实问题进行 prompt/retrieval 调优
