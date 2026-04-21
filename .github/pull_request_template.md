@@ -1,16 +1,15 @@
-## Summary
+﻿## 变更摘要
 
-- What changed:
-- Why:
+- 变更内容：
+- 变更原因：
 
-## Linked Issue
+## 关联 Issue
 
 - Closes #
 
-## Checklist
+## 检查清单
 
-- [ ] I linked an issue.
-- [ ] I added or updated tests/verification steps.
-- [ ] I updated docs if needed.
-- [ ] CI passes.
-
+- [ ] 已关联 Issue。
+- [ ] 已新增或更新测试/验证步骤。
+- [ ] 如有需要，已更新文档。
+- [ ] CI 已通过。

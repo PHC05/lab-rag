@@ -1,32 +1,31 @@
-# Product Plan (Week-1 MVP)
+﻿# 产品方案（第 1 周 MVP）
 
-## Problem
+## 问题
 
-Local LLM usage is low because lab knowledge is fragmented across manuals, papers, and guidance docs.
+实验室知识分散在手册、论文和指导文档中，导致本地大模型使用率较低。
 
-## MVP Goals
+## MVP 目标
 
-- Improve weekly active usage.
-- Improve task completion rate.
-- Reduce repeated support questions.
+- 提升周活跃使用率。
+- 提升任务完成率。
+- 减少重复答疑成本。
 
-## Users and Roles
+## 用户与角色
 
-- Student user: ask questions, get concise answer + evidence.
-- Group admin: upload and maintain group documents.
-- System admin: monitor quality and stability.
+- 学生用户：提问并获得简洁回答 + 证据。
+- 课题组管理员：上传并维护课题组文档。
+- 系统管理员：监控质量与稳定性。
 
-## Core Features
+## 核心功能
 
-1. Web Q&A portal in VPN.
-2. Group-scoped document upload (`PDF/Word/Markdown`).
-3. Generated answer first, citations second.
-4. Refusal on weak evidence.
-5. Basic metrics dashboard.
+1. VPN 内网 Web 问答门户。
+2. 课题组范围文档上传（`PDF/Word/Markdown`）。
+3. 回答优先，引用其次（answer first, citations second）。
+4. 证据不足时拒答。
+5. 基础指标看板。
 
-## KPIs
+## KPI
 
-- WAU coverage >= 40%
-- Task completion >= 70%
-- No-answer rate < 20%
-
+- WAU 覆盖率 >= 40%
+- 任务完成率 >= 70%
+- 无答案率 < 20%

@@ -1,74 +1,74 @@
 ﻿[
   {
-    "title": "[M1] Integrate lab auth and role mapping",
-    "body": "Implement login integration with existing lab account system and map users to group and role.\n\nAcceptance Criteria:\n1. Login token is validated by backend.\n2. User profile includes group_id and role.\n3. Unauthorized access is blocked.",
-    "labels": ["feature"],
-    "milestone": "M1 Basic Usability"
+    "title": "[M1] 接入实验室账号鉴权与角色映射",
+    "body": "接入实验室现有账号体系，并将用户映射到课题组与角色。\n\n验收标准：\n1. 后端可校验登录令牌。\n2. 用户资料包含 group_id 与 role。\n3. 未授权访问会被拦截。",
+    "labels": ["功能需求"],
+    "milestone": "M1 基础可用"
   },
   {
-    "title": "[M1] Build group-scoped document upload API",
-    "body": "Create upload endpoint for PDF/Word/Markdown and persist metadata.\n\nAcceptance Criteria:\n1. Upload supports allowed file types.\n2. File size limit is enforced.\n3. Document status is trackable.",
-    "labels": ["feature"],
-    "milestone": "M1 Basic Usability"
+    "title": "[M1] 实现课题组范围文档上传 API",
+    "body": "实现 PDF/Word/Markdown 上传接口并持久化元数据。\n\n验收标准：\n1. 支持白名单文件类型上传。\n2. 文件大小限制生效。\n3. 文档状态可跟踪。",
+    "labels": ["功能需求"],
+    "milestone": "M1 基础可用"
   },
   {
-    "title": "[M1] Implement async ingestion pipeline",
-    "body": "Add parser/chunker/embedding worker pipeline and task status query.\n\nAcceptance Criteria:\n1. Async tasks can be tracked.\n2. Failures include reason and retry option.\n3. Indexed chunks preserve source metadata.",
-    "labels": ["task"],
-    "milestone": "M1 Basic Usability"
+    "title": "[M1] 实现异步入库流水线",
+    "body": "实现解析/切分/embedding 的 worker 流水线与任务状态查询。\n\n验收标准：\n1. 异步任务状态可查询。\n2. 失败任务可查看原因并重试。\n3. 索引后的 chunk 保留来源元数据。",
+    "labels": ["任务"],
+    "milestone": "M1 基础可用"
   },
   {
-    "title": "[M1] Implement hybrid retrieval + rerank",
-    "body": "Build retrieval pipeline using vector + keyword hybrid recall and reranking.\n\nAcceptance Criteria:\n1. Query path returns top-k ranked chunks.\n2. Retrieval enforces group_id filter.\n3. Logs include retrieval diagnostics.",
-    "labels": ["feature"],
-    "milestone": "M1 Basic Usability"
+    "title": "[M1] 实现混合检索 + 重排链路",
+    "body": "实现向量检索与关键词检索混合召回，并进行 rerank。\n\n验收标准：\n1. 查询链路可返回 top-k 重排结果。\n2. 检索强制带 group_id 过滤。\n3. 检索诊断日志可追踪。",
+    "labels": ["功能需求"],
+    "milestone": "M1 基础可用"
   },
   {
-    "title": "[M1] Implement answer API with citations",
-    "body": "Implement generated answer output: conclusion + evidence + action suggestion.\n\nAcceptance Criteria:\n1. Answer is generated from retrieved evidence.\n2. Citation list includes doc and location.\n3. API returns confidence score.",
-    "labels": ["feature"],
-    "milestone": "M1 Basic Usability"
+    "title": "[M1] 实现带引用的回答 API",
+    "body": "实现生成式回答输出：结论 + 依据 + 行动建议。\n\n验收标准：\n1. 回答基于检索证据生成。\n2. 引用列表包含文档与定位信息。\n3. API 返回置信度分值。",
+    "labels": ["功能需求"],
+    "milestone": "M1 基础可用"
   },
   {
-    "title": "[M2] Enforce refusal policy for weak evidence",
-    "body": "Introduce confidence threshold and refusal behavior.\n\nAcceptance Criteria:\n1. Low relevance queries trigger refusal.\n2. Refusal message is user-friendly.\n3. Event is tagged in analytics.",
-    "labels": ["task"],
-    "milestone": "M2 Quality and Permissions"
+    "title": "[M2] 落地弱证据拒答策略",
+    "body": "引入置信阈值与拒答行为。\n\n验收标准：\n1. 低相关问题会触发拒答。\n2. 拒答文案对用户友好。\n3. 拒答事件可进入分析指标。",
+    "labels": ["任务"],
+    "milestone": "M2 质量与权限"
   },
   {
-    "title": "[M2] Add anti-verbatim guardrail",
-    "body": "Prevent large verbatim source copying in final answer.\n\nAcceptance Criteria:\n1. Overlap detector flags high-copy outputs.\n2. Flagged outputs trigger rewrite path.\n3. Guardrail metrics are recorded.",
-    "labels": ["task"],
-    "milestone": "M2 Quality and Permissions"
+    "title": "[M2] 增加原文直贴防护",
+    "body": "限制回答中大段原文复制。\n\n验收标准：\n1. 重合度检测可识别高复制输出。\n2. 高复制输出触发重写路径。\n3. 防护指标可被统计。",
+    "labels": ["任务"],
+    "milestone": "M2 质量与权限"
   },
   {
-    "title": "[M2] Build group admin document console",
-    "body": "Provide group-level admin UI for document list/reindex/delete.\n\nAcceptance Criteria:\n1. Group admin sees only own group docs.\n2. Reindex and delete actions are audited.\n3. Error states are visible and actionable.",
-    "labels": ["feature"],
-    "milestone": "M2 Quality and Permissions"
+    "title": "[M2] 构建课题组管理员文档控制台",
+    "body": "提供课题组级文档列表、重建索引、删除能力。\n\n验收标准：\n1. 管理员仅能看到本组文档。\n2. 重建与删除操作可审计。\n3. 错误状态可见且可处理。",
+    "labels": ["功能需求"],
+    "milestone": "M2 质量与权限"
   },
   {
-    "title": "[M2] Add audit logging for upload/query/delete",
-    "body": "Log key actions with actor, group, target, and timestamp.\n\nAcceptance Criteria:\n1. Upload/query/delete all generate logs.\n2. Logs are queryable by admin.\n3. Sensitive fields are masked.",
-    "labels": ["task"],
-    "milestone": "M2 Quality and Permissions"
+    "title": "[M2] 增加上传/问答/删除审计日志",
+    "body": "记录关键行为的操作者、课题组、目标对象与时间戳。\n\n验收标准：\n1. 上传/问答/删除均会记录日志。\n2. 管理员可按条件查询日志。\n3. 敏感字段会脱敏。",
+    "labels": ["任务"],
+    "milestone": "M2 质量与权限"
   },
   {
-    "title": "[M3] Build metrics dashboard MVP",
-    "body": "Create dashboard with WAU, completion rate, no-answer rate, top queries.\n\nAcceptance Criteria:\n1. Metrics refresh daily.\n2. Group-level filters are supported.\n3. Dashboard is accessible to admins only.",
-    "labels": ["feature"],
-    "milestone": "M3 Rollout and Review"
+    "title": "[M3] 构建指标看板 MVP",
+    "body": "提供 WAU、完成率、无答案率、高频问题等核心指标看板。\n\n验收标准：\n1. 指标按日更新。\n2. 支持课题组维度筛选。\n3. 仅管理员可访问看板。",
+    "labels": ["功能需求"],
+    "milestone": "M3 上线与复盘"
   },
   {
-    "title": "[M3] Create 50-question evaluation set",
-    "body": "Curate representative lab QA set from manuals, papers, and guidance docs.\n\nAcceptance Criteria:\n1. At least 50 QA pairs are included.\n2. Questions cover 3+ document categories.\n3. Gold references are documented.",
-    "labels": ["task"],
-    "milestone": "M3 Rollout and Review"
+    "title": "[M3] 构建 50 题评测集",
+    "body": "从手册、论文、指导文档中整理代表性问答评测集。\n\n验收标准：\n1. 至少包含 50 条问答。\n2. 覆盖 3 类以上文档类型。\n3. 每题具备标准参考来源。",
+    "labels": ["任务"],
+    "milestone": "M3 上线与复盘"
   },
   {
-    "title": "[M3] Pilot launch and tuning loop",
-    "body": "Run pilot for 10-20 users and tune retrieval/prompt based on failures.\n\nAcceptance Criteria:\n1. Pilot feedback is collected.\n2. Top failure categories are identified.\n3. Tuning changes are tracked in changelog.",
-    "labels": ["task"],
-    "milestone": "M3 Rollout and Review"
+    "title": "[M3] 完成试点上线与调优闭环",
+    "body": "面向 10-20 人开展试点，并基于失败样本迭代检索与 prompt。\n\n验收标准：\n1. 试点反馈可收集。\n2. 可识别主要失败类型。\n3. 调优改动有记录可追踪。",
+    "labels": ["任务"],
+    "milestone": "M3 上线与复盘"
   }
 ]

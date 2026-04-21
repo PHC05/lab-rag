@@ -1,26 +1,26 @@
-name: Task
-description: Engineering execution task.
-title: "[TASK] "
-labels: ["task"]
+﻿name: 执行任务
+description: 提交可执行的工程任务。
+title: "[任务] "
+labels: ["任务"]
 body:
   - type: textarea
     id: input
     attributes:
-      label: Input
-      description: Context, links, or upstream requirements.
+      label: 输入信息
+      description: 背景、链接或上游需求。
     validations:
       required: true
   - type: textarea
     id: output
     attributes:
-      label: Output
-      description: Expected deliverables.
+      label: 输出结果
+      description: 期望交付产物。
     validations:
       required: true
   - type: textarea
     id: dod
     attributes:
-      label: Definition of done
+      label: 完成定义（DoD）
       placeholder: |
         1. ...
         2. ...
@@ -29,15 +29,14 @@ body:
   - type: input
     id: owner
     attributes:
-      label: Owner
+      label: 负责人
       placeholder: @username
     validations:
       required: true
   - type: input
     id: estimate
     attributes:
-      label: Estimate
+      label: 工时预估
       placeholder: 0.5d / 1d / 2d
     validations:
       required: true
-

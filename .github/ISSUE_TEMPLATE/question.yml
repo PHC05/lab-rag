@@ -1,30 +1,29 @@
-name: Design question
-description: Architecture or product discussion.
-title: "[QUESTION] "
-labels: ["question"]
+﻿name: 方案讨论
+description: 架构或产品决策讨论。
+title: "[讨论] "
+labels: ["方案讨论"]
 body:
   - type: textarea
     id: background
     attributes:
-      label: Background
-      description: What decision needs to be made?
+      label: 背景
+      description: 当前需要做什么决策？
     validations:
       required: true
   - type: textarea
     id: options
     attributes:
-      label: Options
-      description: Candidate options and tradeoffs.
+      label: 备选方案
+      description: 候选方案与权衡点。
       placeholder: |
-        Option A:
-        Option B:
+        方案 A：
+        方案 B：
     validations:
       required: true
   - type: textarea
     id: recommendation
     attributes:
-      label: Recommendation
-      description: Suggested option with rationale.
+      label: 建议方案
+      description: 推荐方案与理由。
     validations:
       required: true
-

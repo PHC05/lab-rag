@@ -1,28 +1,28 @@
-name: Feature request
-description: New capability for product or engineering.
-title: "[FEATURE] "
-labels: ["feature"]
+﻿name: 功能需求
+description: 提交新的产品能力或工程能力需求。
+title: "[功能] "
+labels: ["功能需求"]
 body:
   - type: textarea
     id: user_value
     attributes:
-      label: User value
-      description: What user pain does this solve?
-      placeholder: As a lab member, I want...
+      label: 用户价值
+      description: 这个需求解决了什么用户痛点？
+      placeholder: 作为实验室成员，我希望...
     validations:
       required: true
   - type: textarea
     id: scope
     attributes:
-      label: Scope
-      description: In scope and out of scope.
+      label: 范围
+      description: 明确 in scope 与 out of scope。
     validations:
       required: true
   - type: textarea
     id: acceptance
     attributes:
-      label: Acceptance criteria
-      description: Observable criteria for done.
+      label: 验收标准
+      description: 可观察、可验证的完成标准。
       placeholder: |
         1. ...
         2. ...
@@ -31,18 +31,17 @@ body:
   - type: textarea
     id: dependencies
     attributes:
-      label: Dependencies
-      description: Related issues, systems, or blockers.
+      label: 依赖项
+      description: 相关 Issue、系统依赖或阻塞项。
     validations:
       required: false
   - type: dropdown
     id: priority
     attributes:
-      label: Priority
+      label: 优先级
       options:
         - P0
         - P1
         - P2
     validations:
       required: true
-

@@ -1,19 +1,19 @@
-name: Bug report
-description: Report an issue with reproducible steps.
-title: "[BUG] "
-labels: ["bug"]
+﻿name: 缺陷报告
+description: 提交可复现的问题。
+title: "[缺陷] "
+labels: ["缺陷"]
 body:
   - type: textarea
     id: summary
     attributes:
-      label: Summary
-      description: What is wrong?
+      label: 问题概述
+      description: 当前出现了什么问题？
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Reproduction steps
+      label: 复现步骤
       placeholder: |
         1. ...
         2. ...
@@ -23,27 +23,26 @@ body:
   - type: textarea
     id: expected
     attributes:
-      label: Expected behavior
+      label: 预期行为
     validations:
       required: true
   - type: textarea
     id: actual
     attributes:
-      label: Actual behavior
+      label: 实际行为
     validations:
       required: true
   - type: textarea
     id: impact
     attributes:
-      label: Impact scope
-      description: Users affected, frequency, severity.
+      label: 影响范围
+      description: 受影响用户、发生频率、严重程度。
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: Logs / screenshots
-      description: Paste relevant error logs without secrets.
+      label: 日志 / 截图
+      description: 粘贴相关错误日志，勿包含密钥。
     validations:
       required: false
-
